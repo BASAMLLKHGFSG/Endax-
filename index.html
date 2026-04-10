@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة العميل</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      margin-top: 18px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>صفحة العميل</h1>
+
+    <label>اسم العميل</label>
+    <input type="text" id="clientName" placeholder="اكتب اسمك" />
+
+    <label>رقم الهاتف</label>
+    <input type="text" id="clientPhone" placeholder="اكتب رقم الهاتف" />
+
+    <label>نوع الخدمة</label>
+    <select id="clientService">
+      <option value="تصميم بوستات">تصميم بوستات</option>
+      <option value="إدارة حسابات">إدارة حسابات</option>
+      <option value="إعلانات ممولة">إعلانات ممولة</option>
+      <option value="كتابة محتوى">كتابة محتوى</option>
+      <option value="مونتاج فيديو">مونتاج فيديو</option>
+    </select>
+
+    <label>تفاصيل الطلب</label>
+    <textarea id="clientDetails" placeholder="اكتب تفاصيل الطلب هنا"></textarea>
+
+    <button onclick="sendOrder()">إرسال الطلب</button>
+
+    <div class="note">سيتم حفظ الطلبات داخل المتصفح</div>
+  </div>
+
+  <script>
+    function sendOrder() {
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const service = document.getElementById("clientService").value;
+      const details = document.getElementById("clientDetails").value.trim();
+
+      if (!name || !phone || !details) {
+        alert("يرجى تعبئة جميع الحقول");
+        return;
+      }
+
+      const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+      const newOrder = {
+        id: Date.now(),
+        name: name,
+        phone: phone,
+        service: service,
+        details: details,
+        status: "جديد"
+      };
+
+      orders.push(newOrder);
+      localStorage.setItem("orders", JSON.stringify(orders));
+
+      alert("تم إرسال الطلب بنجاح");
+
+      document.getElementById("clientName").value = "";
+      document.getElementById("clientPhone").value = "";
+      document.getElementById("clientDetails").value = "";
+    }
+  </script>
+</body>
+</html>
